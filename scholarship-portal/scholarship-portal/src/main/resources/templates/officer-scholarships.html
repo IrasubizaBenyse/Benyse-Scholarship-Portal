@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Scholarships</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #102b46;
+            padding: 25px;
+        }
+
+        h2 {
+            color: #102b46;
+        }
+
+        .add-btn {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #d6a84a;
+            color: #102b46;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #102b46;
+            color: white;
+        }
+
+        .edit {
+            color: #102b46;
+            font-weight: bold;
+        }
+
+        .delete {
+            background: #a52a2a;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Manage Scholarships</h2>
+
+<a class="add-btn" th:href="@{/officer/scholarships/add}">
+    + Add Scholarship
+</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Provider</th>
+            <th>Field of Study</th>
+            <th>Country</th>
+            <th>Study Level</th>
+            <th>Amount</th>
+            <th>Deadline</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="s : ${scholarships}">
+            <td th:text="${s.title}"></td>
+            <td th:text="${s.provider}"></td>
+            <td th:text="${s.fieldOfStudy}"></td>
+            <td th:text="${s.country}"></td>
+            <td th:text="${s.studyLevel}"></td>
+            <td th:text="${s.amount}"></td>
+            <td th:text="${s.deadline}"></td>
+
+            <td>
+                <a class="edit"
+                   th:href="@{/officer/scholarships/edit/{id}(id=${s.id})}">
+                    Edit
+                </a>
+
+                <form th:action="@{/officer/scholarships/delete/{id}(id=${s.id})}"
+                      method="post"
+                      style="display:inline;">
+                    <button class="delete" type="submit">
+                        Delete
+                    </button>
+                </form>
+            </td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(scholarships)}">
+            <td colspan="8">No scholarships available.</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

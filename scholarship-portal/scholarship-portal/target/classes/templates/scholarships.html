@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Scholarships | Benyse</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #263445;
+        }
+
+        .navbar {
+            background: #102b46;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            color: #d6a84a;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            background: #102b46;
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #d6a84a;
+            margin-bottom: 10px;
+        }
+
+        .filter-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.06);
+        }
+
+        .filter-box label {
+            display: block;
+            color: #102b46;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        select {
+            flex: 1;
+            min-width: 250px;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            background: white;
+            color: #102b46;
+        }
+
+        .filter-btn {
+            padding: 14px 25px;
+            background: #d6a84a;
+            color: #102b46;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .filter-btn:hover {
+            background: #102b46;
+            color: white;
+        }
+
+        .reset {
+            display: inline-block;
+            padding: 14px 20px;
+            background: #eeeeee;
+            color: #102b46;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .section-title {
+            color: #102b46;
+            margin-bottom: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            border-top: 4px solid #d6a84a;
+            box-shadow: 0 4px 15px rgba(0,0,0,.07);
+        }
+
+        .card h2 {
+            color: #102b46;
+            margin-bottom: 10px;
+        }
+
+        .provider {
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .amount {
+            display: inline-block;
+            background: #fff4d9;
+            color: #8a641c;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .detail {
+            margin: 10px 0;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .detail strong {
+            color: #102b46;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 22px;
+            background: #d6a84a;
+            color: #102b46;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        .apply-btn:hover {
+            background: #102b46;
+            color: white;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .message {
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            background: #e3f5e8;
+            color: #17652c;
+        }
+
+        .error {
+            background: #fde8e8;
+            color: #a32121;
+        }
+
+        footer {
+            margin-top: 50px;
+            background: #102b46;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer span {
+            color: #d6a84a;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 93%;
+            }
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .filter-btn, .reset {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="brand">BENYSE SCHOLARSHIP PORTAL</div>
+
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/scholarships">Scholarships</a>
+        <a href="/student/applications">My Applications</a>
+        <a href="/student/documents">My Documents</a>
+
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit"
+                    style="background:none;border:none;color:white;cursor:pointer;margin-left:15px;">
+                Logout
+            </button>
+        </form>
+    </div>
+
+</nav>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Explore Available Scholarships</h1>
+        <p>Discover scholarships and find opportunities for your future.</p>
+    </section>
+
+    <div th:if="${successMessage}"
+         class="message success"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="message error"
+         th:text="${errorMessage}">
+    </div>
+
+    <!-- AVAILABLE SCHOLARSHIPS -->
+
+    <h2 class="section-title">Available Scholarships</h2>
+
+    <div class="grid"
+         th:if="${scholarships != null and !#lists.isEmpty(scholarships)}">
+
+        <div class="card" th:each="scholarship : ${scholarships}">
+
+            <h2 th:text="${scholarship.title}">
+                Scholarship Title
+            </h2>
+
+            <p class="provider">
+                Provider:
+                <strong th:text="${scholarship.provider}">Provider</strong>
+            </p>
+
+            <p class="description"
+               th:text="${scholarship.description}">
+                Scholarship description
+            </p>
+
+            <div class="amount">
+                Funding:
+                <span th:text="${scholarship.amount}">Full Scholarship</span>
+            </div>
+
+            <div class="detail">
+                <strong>Field of Study:</strong>
+                <span th:text="${scholarship.fieldOfStudy}"></span>
+            </div>
+
+            <div class="detail">
+                <strong>Country:</strong>
+                <span th:text="${scholarship.country}"></span>
+            </div>
+
+            <div class="detail">
+                <strong>Study Level:</strong>
+                <span th:text="${scholarship.studyLevel}"></span>
+            </div>
+
+            <div class="detail">
+                <strong>Deadline:</strong>
+                <span th:text="${scholarship.deadline}"></span>
+            </div>
+
+            <div class="detail">
+                <strong>Eligibility:</strong>
+                <span th:text="${scholarship.eligibility}"></span>
+            </div>
+
+            <a class="apply-btn"
+               th:href="@{/apply/{id}(id=${scholarship.id})}">
+                Apply Now
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="empty"
+         th:if="${scholarships == null or #lists.isEmpty(scholarships)}">
+
+        <h3>No Scholarships Found</h3>
+
+        <p>
+            No scholarships are currently available.
+            Please try another field of study below.
+        </p>
+
+    </div>
+
+    <!-- FIELD OF STUDY FILTER NOW AT THE BOTTOM -->
+
+    <section class="filter-box">
+
+        <h2 style="color:#102b46; margin-bottom:15px;">
+            Find Scholarships by Your Preferred Field
+        </h2>
+
+        <form th:action="@{/scholarships}" method="get">
+
+            <label for="fieldOfStudy">
+                Choose Your Preferred Field of Study
+            </label>
+
+            <div class="filter-row">
+
+                <select id="fieldOfStudy"
+                        name="fieldOfStudy"
+                        required>
+
+                    <option value="">-- Select Your Field --</option>
+
+                    <option value="Computer Science" th:selected="${selectedField == 'Computer Science'}">Computer Science</option>
+                    <option value="Software Engineering" th:selected="${selectedField == 'Software Engineering'}">Software Engineering</option>
+                    <option value="Information Technology (IT)" th:selected="${selectedField == 'Information Technology (IT)'}">Information Technology (IT)</option>
+                    <option value="Information Systems" th:selected="${selectedField == 'Information Systems'}">Information Systems</option>
+                    <option value="Cybersecurity" th:selected="${selectedField == 'Cybersecurity'}">Cybersecurity</option>
+                    <option value="Data Science" th:selected="${selectedField == 'Data Science'}">Data Science</option>
+                    <option value="Artificial Intelligence" th:selected="${selectedField == 'Artificial Intelligence'}">Artificial Intelligence</option>
+                    <option value="Machine Learning" th:selected="${selectedField == 'Machine Learning'}">Machine Learning</option>
+                    <option value="Computer Engineering" th:selected="${selectedField == 'Computer Engineering'}">Computer Engineering</option>
+                    <option value="Network Engineering" th:selected="${selectedField == 'Network Engineering'}">Network Engineering</option>
+                    <option value="Telecommunications Engineering" th:selected="${selectedField == 'Telecommunications Engineering'}">Telecommunications Engineering</option>
+                    <option value="Cloud Computing" th:selected="${selectedField == 'Cloud Computing'}">Cloud Computing</option>
+                    <option value="Web Development" th:selected="${selectedField == 'Web Development'}">Web Development</option>
+                    <option value="Mobile Application Development" th:selected="${selectedField == 'Mobile Application Development'}">Mobile Application Development</option>
+                    <option value="Business Information Technology" th:selected="${selectedField == 'Business Information Technology'}">Business Information Technology</option>
+                    <option value="ICT" th:selected="${selectedField == 'ICT'}">ICT</option>
+                    <option value="Robotics and Automation" th:selected="${selectedField == 'Robotics and Automation'}">Robotics and Automation</option>
+                    <option value="Accounting" th:selected="${selectedField == 'Accounting'}">Accounting</option>
+                    <option value="Finance" th:selected="${selectedField == 'Finance'}">Finance</option>
+                    <option value="Economics" th:selected="${selectedField == 'Economics'}">Economics</option>
+                    <option value="Business Administration" th:selected="${selectedField == 'Business Administration'}">Business Administration</option>
+                    <option value="Marketing" th:selected="${selectedField == 'Marketing'}">Marketing</option>
+                    <option value="Medicine" th:selected="${selectedField == 'Medicine'}">Medicine</option>
+                    <option value="Nursing" th:selected="${selectedField == 'Nursing'}">Nursing</option>
+                    <option value="Pharmacy" th:selected="${selectedField == 'Pharmacy'}">Pharmacy</option>
+                    <option value="Public Health" th:selected="${selectedField == 'Public Health'}">Public Health</option>
+                    <option value="Law" th:selected="${selectedField == 'Law'}">Law</option>
+                    <option value="Civil Engineering" th:selected="${selectedField == 'Civil Engineering'}">Civil Engineering</option>
+                    <option value="Mechanical Engineering" th:selected="${selectedField == 'Mechanical Engineering'}">Mechanical Engineering</option>
+                    <option value="Electrical Engineering" th:selected="${selectedField == 'Electrical Engineering'}">Electrical Engineering</option>
+                    <option value="Education" th:selected="${selectedField == 'Education'}">Education</option>
+                    <option value="Agriculture" th:selected="${selectedField == 'Agriculture'}">Agriculture</option>
+                    <option value="Environmental Science" th:selected="${selectedField == 'Environmental Science'}">Environmental Science</option>
+                    <option value="Architecture" th:selected="${selectedField == 'Architecture'}">Architecture</option>
+                    <option value="International Relations" th:selected="${selectedField == 'International Relations'}">International Relations</option>
+                    <option value="Other" th:selected="${selectedField == 'Other'}">Other</option>
+
+                </select>
+
+                <button type="submit" class="filter-btn">
+                    Search Scholarships
+                </button>
+
+                <a href="/scholarships" class="reset">
+                    Show All
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 <span>Benyse Scholarship Portal</span>. All Rights Reserved.
+</footer>
+
+</body>
+</html>

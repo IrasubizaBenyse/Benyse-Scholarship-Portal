@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Scholarship - Benyse Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #102b46;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 92%;
+            margin: 35px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #102b46;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #d6a84a;
+            font-size: 21px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #d6a84a;
+        }
+
+        .other-field {
+            display: none;
+            margin-top: 12px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        button {
+            background: #102b46;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #d6a84a;
+            color: #102b46;
+        }
+
+        .cancel {
+            text-decoration: none;
+            color: #102b46;
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add New Scholarship</h1>
+
+    <p class="subtitle">
+        Enter scholarship information to publish an opportunity for students.
+    </p>
+
+    <form th:action="@{/officer/scholarships}"
+          th:object="${scholarship}"
+          method="post"
+          id="scholarshipForm">
+
+        <input type="hidden" th:field="*{id}">
+
+        <h2>Basic Information</h2>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Scholarship Title</label>
+                <input type="text"
+                       th:field="*{title}"
+                       placeholder="Enter scholarship title"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Scholarship Provider</label>
+                <input type="text"
+                       th:field="*{provider}"
+                       placeholder="Enter organization"
+                       required>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Description</label>
+                <textarea th:field="*{description}"
+                          placeholder="Describe the scholarship"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Field of Study</label>
+
+                <select id="fieldOfStudyChoice" required>
+                    <option value="">Select Field of Study</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Software Engineering">Software Engineering</option>
+                    <option value="Information Technology (IT)">Information Technology (IT)</option>
+                    <option value="Information Systems">Information Systems</option>
+                    <option value="Cybersecurity">Cybersecurity</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Artificial Intelligence (AI)">Artificial Intelligence (AI)</option>
+                    <option value="Machine Learning">Machine Learning</option>
+                    <option value="Computer Engineering">Computer Engineering</option>
+                    <option value="Network Engineering">Network Engineering</option>
+                    <option value="Telecommunications Engineering">Telecommunications Engineering</option>
+                    <option value="Database Management">Database Management</option>
+                    <option value="Cloud Computing">Cloud Computing</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Mobile Application Development">Mobile Application Development</option>
+                    <option value="Business Information Technology">Business Information Technology</option>
+                    <option value="Information and Communication Technology (ICT)">Information and Communication Technology (ICT)</option>
+                    <option value="Robotics and Automation">Robotics and Automation</option>
+                    <option value="Digital Forensics">Digital Forensics</option>
+                    <option value="Multimedia Technology">Multimedia Technology</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input type="hidden"
+                       th:field="*{fieldOfStudy}"
+                       id="fieldOfStudy">
+
+                <input type="text"
+                       id="otherField"
+                       class="other-field"
+                       placeholder="Enter another field of study">
+
+            </div>
+
+        </div>
+
+        <h2>Scholarship Details</h2>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Country</label>
+                <input type="text"
+                       th:field="*{country}"
+                       placeholder="e.g. Rwanda"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Study Level</label>
+                <select th:field="*{studyLevel}" required>
+                    <option value="">Select Study Level</option>
+                    <option value="Diploma">Diploma</option>
+                    <option value="Undergraduate">Undergraduate</option>
+                    <option value="Masters">Masters</option>
+                    <option value="PhD">PhD</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Funding Amount</label>
+                <input type="text"
+                       th:field="*{amount}"
+                       placeholder="e.g. Full Scholarship">
+            </div>
+
+            <div class="form-group">
+                <label>Application Deadline</label>
+                <input type="date"
+                       th:field="*{deadline}"
+                       required>
+            </div>
+
+        </div>
+
+        <h2>Eligibility Requirements</h2>
+
+        <div class="form-grid">
+
+            <div class="form-group full-width">
+                <label>Eligibility Criteria</label>
+                <textarea th:field="*{eligibility}"
+                          placeholder="Describe who can apply"></textarea>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <button type="submit">Publish Scholarship</button>
+
+            <a class="cancel"
+               th:href="@{/officer/dashboard}">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+    const fieldChoice = document.getElementById("fieldOfStudyChoice");
+    const otherField = document.getElementById("otherField");
+    const fieldValue = document.getElementById("fieldOfStudy");
+    const scholarshipForm = document.getElementById("scholarshipForm");
+
+    fieldChoice.addEventListener("change", function () {
+
+        if (this.value === "Other") {
+            otherField.style.display = "block";
+            otherField.required = true;
+            fieldValue.value = "";
+        } else {
+            otherField.style.display = "none";
+            otherField.required = false;
+            otherField.value = "";
+            fieldValue.value = this.value;
+        }
+    });
+
+    scholarshipForm.addEventListener("submit", function (event) {
+
+        if (fieldChoice.value === "Other") {
+            fieldValue.value = otherField.value.trim();
+        } else {
+            fieldValue.value = fieldChoice.value;
+        }
+
+        if (fieldValue.value === "") {
+            event.preventDefault();
+            alert("Please select or enter a Field of Study.");
+        }
+    });
+</script>
+
+</body>
+</html>

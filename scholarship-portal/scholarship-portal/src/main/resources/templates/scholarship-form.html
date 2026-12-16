@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Scholarship - Benyse Portal</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #102b46;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 850px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #102b46;
+            border-bottom: 3px solid #d6a84a;
+            padding-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-top: 17px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 90px;
+        }
+
+        button {
+            background: #102b46;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            margin-top: 25px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #d6a84a;
+            color: #102b46;
+        }
+
+        .back {
+            color: #102b46;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add / Edit Scholarship</h2>
+
+    <form th:action="@{/officer/scholarships/save}"
+          th:object="${scholarship}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Scholarship Title</label>
+        <input type="text" th:field="*{title}"
+               placeholder="Enter scholarship title" required>
+
+        <label>Provider / Organization</label>
+        <input type="text" th:field="*{provider}"
+               placeholder="Enter provider" required>
+
+        <label>Description</label>
+        <textarea th:field="*{description}"
+                  placeholder="Describe this scholarship"></textarea>
+
+        <label>Field of Study</label>
+        <input type="text" th:field="*{fieldOfStudy}"
+               placeholder="e.g. Business Information Technology"
+               required>
+
+        <label>Country</label>
+        <input type="text" th:field="*{country}"
+               placeholder="Enter country" required>
+
+        <label>Study Level</label>
+        <select th:field="*{studyLevel}" required>
+            <option value="">Select Study Level</option>
+            <option value="Undergraduate">Undergraduate</option>
+            <option value="Masters">Masters</option>
+            <option value="PhD">PhD</option>
+            <option value="Diploma">Diploma</option>
+        </select>
+
+        <label>Scholarship Amount</label>
+        <input type="text" th:field="*{amount}"
+               placeholder="e.g. Full Scholarship">
+
+        <label>Application Deadline</label>
+        <input type="date" th:field="*{deadline}" required>
+
+        <label>Eligibility</label>
+        <textarea th:field="*{eligibility}"
+                  placeholder="Enter eligibility requirements"></textarea>
+
+        <button type="submit">Save Scholarship</button>
+
+        <a class="back" th:href="@{/officer/scholarships}">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

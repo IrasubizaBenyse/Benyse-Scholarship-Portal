@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Officer Dashboard | Benyse Scholarship Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background-color: #102b46;
+            padding: 18px 25px;
+        }
+
+        .navbar-brand {
+            color: #d6a84a !important;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .hero {
+            background-color: #102b46;
+            color: white;
+            padding: 45px;
+            border-radius: 15px;
+            margin-top: 35px;
+            margin-bottom: 35px;
+        }
+
+        .hero h1 {
+            color: #d6a84a;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .dashboard-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            min-height: 310px;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: transform 0.2s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dashboard-card h3 {
+            color: #102b46;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .dashboard-card p {
+            color: #555;
+            line-height: 1.7;
+            min-height: 75px;
+        }
+
+        .btn-gold {
+            background-color: #d6a84a;
+            color: #102b46;
+            font-weight: bold;
+            border: none;
+        }
+
+        .btn-gold:hover {
+            background-color: #bd9135;
+            color: #102b46;
+        }
+
+        .btn-navy {
+            background-color: #102b46;
+            color: white;
+            font-weight: bold;
+            border: none;
+        }
+
+        .btn-navy:hover {
+            background-color: #1b4165;
+            color: white;
+        }
+
+        footer {
+            background-color: #102b46;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 60px;
+        }
+
+        @media(max-width: 768px) {
+            .hero {
+                padding: 25px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="/officer/dashboard">
+            Benyse Scholarship Portal
+        </a>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn btn-gold">
+                Logout
+            </button>
+        </form>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- WELCOME SECTION -->
+    <div class="hero">
+        <h1>Officer Dashboard</h1>
+
+        <p class="fs-5 mt-3">
+            Welcome to Benyse Scholarship Portal.
+        </p>
+
+        <p>
+            Manage scholarship opportunities, review student
+            applications and monitor submitted documents.
+        </p>
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+    <div class="row g-4">
+
+        <!-- MANAGE SCHOLARSHIPS -->
+        <div class="col-lg-4 col-md-6">
+            <div class="dashboard-card">
+
+                <h3>Manage Scholarships</h3>
+
+                <p>
+                    Create, publish and manage scholarship
+                    opportunities available to students.
+                </p>
+
+                <a href="/officer/scholarships"
+                   class="btn btn-gold w-100 mb-3">
+                    Manage Scholarships
+                </a>
+
+                <a href="/officer/scholarships/new"
+                   class="btn btn-outline-primary w-100">
+                    Add New Scholarship
+                </a>
+
+            </div>
+        </div>
+
+        <!-- VIEW APPLICATIONS -->
+        <div class="col-lg-4 col-md-6">
+            <div class="dashboard-card">
+
+                <h3>Student Applications</h3>
+
+                <p>
+                    Review applications submitted by students
+                    and update their application status.
+                </p>
+
+                <a href="/officer/applications"
+                   class="btn btn-navy w-100">
+                    View Applications
+                </a>
+
+            </div>
+        </div>
+
+        <!-- MANAGE STUDENTS -->
+        <div class="col-lg-4 col-md-6">
+            <div class="dashboard-card">
+
+                <h3>Student Management</h3>
+
+                <p>
+                    View registered student accounts and
+                    access their registration information.
+                </p>
+
+                <a href="/officer/students"
+                   class="btn btn-navy w-100">
+                    Manage Students
+                </a>
+
+            </div>
+        </div>
+
+        <!-- MANAGE DOCUMENTS -->
+        <div class="col-lg-4 col-md-6">
+            <div class="dashboard-card">
+
+                <h3>Student Documents</h3>
+
+                <p>
+                    View documents uploaded by students,
+                    open files and download submitted documents.
+                </p>
+
+                <a href="/documents"
+                   class="btn btn-navy w-100">
+                    Manage Documents
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p class="mb-0">
+        © 2026 Benyse Scholarship Portal. All Rights Reserved.
+    </p>
+</footer>
+
+</body>
+</html>
