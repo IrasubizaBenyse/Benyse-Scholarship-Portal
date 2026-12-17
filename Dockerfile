@@ -3,9 +3,9 @@ FROM maven:3.9.9-eclipse-temurin-21 AS build
 
 WORKDIR /app
 
-COPY pom.xml .
+COPY scholarship-portal/scholarship-portal/pom.xml ./pom.xml
 
-COPY src ./src
+COPY scholarship-portal/scholarship-portal/src ./src
 
 RUN mvn clean package -Dmaven.test.skip=true
 
