@@ -9,12 +9,7 @@ import org.springframework.stereotype.Component;
 public class BrowserLauncher implements ApplicationRunner {
 
     @Override
-    public void run(ApplicationArguments args) throws Exception {
-
-        String url = "http://localhost:8081/login";
-
-        new ProcessBuilder(
-            "cmd", "/c", "start", "", "msedge", url
-        ).start();
+    public void run(ApplicationArguments args) {
+        System.out.println("Scholarship Portal started successfully!");
     }
 }
