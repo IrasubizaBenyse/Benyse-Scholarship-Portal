@@ -1,4 +1,3 @@
-
 package com.benyse.scholarshipportal.controller;
 
 import org.springframework.security.core.Authentication;
@@ -31,8 +30,11 @@ public class MyApplicationsController {
 
         User student = userRepository.findByEmail(
                 authentication.getName()
-        ).orElseThrow(() ->
-                new IllegalArgumentException("Student not found"));
+        );
+
+        if (student == null) {
+            throw new IllegalArgumentException("Student not found");
+        }
 
         model.addAttribute(
                 "applications",
