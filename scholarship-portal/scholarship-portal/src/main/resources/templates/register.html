@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -19,7 +18,6 @@
             font-family: Arial, sans-serif;
             padding: 25px 0;
         }
-
         .register-card {
             background: white;
             width: 100%;
@@ -28,13 +26,7 @@
             border-radius: 15px;
             box-shadow: 0 8px 30px rgba(0,0,0,0.2);
         }
-
-        .portal-title {
-            color: #102b46;
-            font-weight: bold;
-            text-align: center;
-        }
-
+        .portal-title { color: #102b46; font-weight: bold; text-align: center; }
         .btn-register {
             background: #102b46;
             color: white;
@@ -42,20 +34,9 @@
             padding: 12px;
             font-weight: bold;
         }
-
-        .btn-register:hover {
-            background: #d6a84a;
-            color: #102b46;
-        }
-
-        .form-label {
-            font-weight: 600;
-            color: #263849;
-        }
-
-        #officerCodeSection {
-            display: none;
-        }
+        .btn-register:hover { background: #d6a84a; color: #102b46; }
+        .form-label { font-weight: 600; color: #263849; }
+        #officerCodeSection { display: none; }
     </style>
 </head>
 
@@ -69,88 +50,70 @@
         Create your account to get started
     </p>
 
+    <!-- FIX 1: controller yohereza "errorMessage", si "error" -->
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
     <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
 
     <form th:action="@{/register}" method="post">
 
-        <!-- Full Name -->
         <div class="mb-3">
-            <label class="form-label">Full Name</label>
-            <input type="text"
-                   name="fullName"
-                   class="form-control"
-                   placeholder="Enter your full name"
-                   required>
+            <label class="form-label" for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName"
+                   class="form-control" placeholder="Enter your full name"
+                   autocomplete="name" required>
         </div>
 
-        <!-- Email -->
         <div class="mb-3">
-            <label class="form-label">Email Address</label>
-            <input type="email"
-                   name="email"
-                   class="form-control"
-                   placeholder="Enter your email"
-                   required>
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   class="form-control" placeholder="Enter your email"
+                   autocomplete="email" autocapitalize="off"
+                   autocorrect="off" spellcheck="false" required>
         </div>
 
-        <!-- Account Role -->
         <div class="mb-3">
-            <label class="form-label">Choose Account Role</label>
-
-            <select name="role"
-                    id="role"
-                    class="form-select"
-                    required>
-
+            <label class="form-label" for="role">Choose Account Role</label>
+            <select name="role" id="role" class="form-select" required>
                 <option value="">-- Select Account Role --</option>
                 <option value="STUDENT">Student</option>
                 <option value="OFFICER">Officer</option>
-
             </select>
         </div>
 
-        <!-- Officer Authorization Code -->
+        <!-- FIX 2: name igomba kuba "officerCode" ihuye na controller -->
         <div class="mb-3" id="officerCodeSection">
-
-            <label class="form-label">Officer Authorization Code</label>
-
-            <input type="password"
-                   name="officeCode"
-                   id="officeCode"
+            <label class="form-label" for="officerCode">Officer Authorization Code</label>
+            <input type="password" name="officerCode" id="officerCode"
                    class="form-control"
-                   placeholder="Enter officer authorization code">
-
+                   placeholder="Enter officer authorization code"
+                   autocomplete="off">
             <small class="text-muted">
                 Enter the authorization code provided by the portal administrator.
             </small>
-
         </div>
 
-        <!-- Password -->
-        <div class="mb-4">
-            <label class="form-label">Password</label>
-
-            <input type="password"
-                   name="password"
-                   class="form-control"
-                   placeholder="Create your password"
-                   minlength="6"
-                   required>
+        <div class="mb-2">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" id="password" name="password"
+                   class="form-control" placeholder="Create your password"
+                   minlength="6" autocomplete="new-password"
+                   autocapitalize="off" autocorrect="off"
+                   spellcheck="false" required>
         </div>
 
-        <!-- Submit -->
-        <button type="submit" class="btn btn-register">
-            Create Account
-        </button>
+        <!-- FIX 3: kwerekana password wanditse -->
+        <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="showPassword">
+            <label class="form-check-label" for="showPassword">Show password</label>
+        </div>
 
+        <button type="submit" class="btn btn-register">Create Account</button>
     </form>
 
     <div class="text-center mt-4">
         <p class="mb-0">
             Already have an account?
-            <a th:href="@{/login}" class="text-decoration-none">
-                Login here
-            </a>
+            <a th:href="@{/login}" class="text-decoration-none">Login here</a>
         </p>
     </div>
 
@@ -158,21 +121,22 @@
 
 <script>
     const roleSelect = document.getElementById("role");
-    const officerCodeSection =
-        document.getElementById("officerCodeSection");
-    const officeCodeInput = document.getElementById("officeCode");
+    const officerCodeSection = document.getElementById("officerCodeSection");
+    const officerCodeInput = document.getElementById("officerCode");
 
     roleSelect.addEventListener("change", function () {
-
         if (this.value === "OFFICER") {
             officerCodeSection.style.display = "block";
-            officeCodeInput.required = true;
+            officerCodeInput.required = true;
         } else {
             officerCodeSection.style.display = "none";
-            officeCodeInput.required = false;
-            officeCodeInput.value = "";
+            officerCodeInput.required = false;
+            officerCodeInput.value = "";
         }
+    });
 
+    document.getElementById("showPassword").addEventListener("change", function () {
+        document.getElementById("password").type = this.checked ? "text" : "password";
     });
 </script>
 
